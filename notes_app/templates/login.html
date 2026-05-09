@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Login — NotesApp{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="col-md-5 col-lg-4 mx-auto w-100" style="max-width:420px;">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show mb-3">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="auth-card card">
+      <div class="auth-header">
+        <i class="bi bi-lock-fill fs-1 mb-2 d-block"></i>
+        <h2>Welcome Back</h2>
+        <p>Login to access your notes</p>
+      </div>
+      <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('login') }}">
+          <div class="mb-3">
+            <label for="email">Email Address</label>
+            <input type="email" class="form-control mt-1" id="email" name="email"
+                   placeholder="you@example.com" required autofocus/>
+          </div>
+          <div class="mb-4">
+            <label for="password">Password</label>
+            <input type="password" class="form-control mt-1" id="password" name="password"
+                   placeholder="Your password" required/>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 py-2">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+          </button>
+        </form>
+        <hr class="my-3"/>
+        <div class="d-flex justify-content-between" style="font-size:.93rem;">
+          <a href="{{ url_for('register') }}" class="text-decoration-none fw-bold">Create account</a>
+          <a href="{{ url_for('forgot') }}" class="text-decoration-none text-muted">Forgot password?</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
